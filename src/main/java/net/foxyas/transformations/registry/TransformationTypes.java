@@ -1,6 +1,6 @@
 package net.foxyas.transformations.registry;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 
 import net.foxyas.transformations.api.Transformation;
 import net.foxyas.transformations.api.TransformationType;
@@ -10,7 +10,7 @@ public final class TransformationTypes {
     private TransformationTypes() {}
 
     public static <T extends Transformation> DeferredHolder<TransformationType<?>, TransformationType<T>> register(
-            String name, Codec<T> codec) {
+            String name, MapCodec<T> codec) {
         return TransformationRegistries.TRANSFORMATION_TYPE_ENTRIES.register(name, () -> new TransformationType<>(codec));
     }
 }
