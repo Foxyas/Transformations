@@ -1,5 +1,13 @@
 {
   "itemGroup.transformations": "Example Mod Tab",
   "block.transformations.example_block": "Example Block",
-  "item.transformations.example_item": "Example Item"
+  "item.transformations.example_item": "Example Item",
+
+  "transformations.configuration.title": "Transformations Configs",
+  "transformations.configuration.section.transformations.common.toml": "Transformations Configs",
+  "transformations.configuration.section.transformations.common.toml.title": "Transformations Configs",
+  "transformations.configuration.items": "Item List",
+  "transformations.configuration.logDirtBlock": "Log Dirt Block",
+  "transformations.configuration.magicNumberIntroduction": "Magic Number Text",
+  "transformations.configuration.magicNumber": "Magic Number"
 }

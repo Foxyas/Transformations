@@ -1,19 +1,12 @@
 {
   "required": true,
   "package": "net.foxyas.transformations.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "minVersion": "0.8.5",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [],
   "injectors": {
     "defaultRequire": 1
   },
-  "mixins": [
-  ],
-  "client": [
-    "client.cmrs.MixinBufferSource",
-    "client.cmrs.MixinClientPacketListener",
-    "client.cmrs.MixinEntityRenderer",
-    "client.cmrs.MixinLivingEntityRenderer",
-    "client.cmrs.MixinPlayerRenderer",
-    "client.cmrs.MixinPoseStack"
-  ]
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }
