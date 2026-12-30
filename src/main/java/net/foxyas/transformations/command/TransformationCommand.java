@@ -50,7 +50,7 @@ public final class TransformationCommand {
                                             players.forEach(player -> ProcessTransformation.set(
                                                     player, List.of(transformation)));
                                             context.getSource().sendSuccess(
-                                                    () -> Component.literal("Set transformation " + key.location()
+                                                    () -> Component.literal("Set transformation " + key.identifier()
                                                             + " for " + players.size() + " player(s)."),
                                                     true);
                                             return players.size();
