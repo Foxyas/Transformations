@@ -1,14 +1,13 @@
 package net.foxyas.transformations.renderer;
 
-import java.util.Optional;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.foxyas.transformations.api.TransformationRenderer;
 import net.foxyas.transformations.api.TransformationRendererType;
 import net.foxyas.transformations.registry.BuiltinTransformationRenderers;
+
+import java.util.Optional;
 
 public record SkinChangerRenderer(String skin, Optional<String> modelType) implements TransformationRenderer {
     public static final MapCodec<SkinChangerRenderer> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(

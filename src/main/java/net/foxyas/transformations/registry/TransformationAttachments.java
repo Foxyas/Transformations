@@ -1,8 +1,5 @@
 package net.foxyas.transformations.registry;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.Transformation;
 import net.foxyas.transformations.api.instance.ClientTransformationInstance;
@@ -11,11 +8,15 @@ import net.foxyas.transformations.api.instance.ServerTransformationInstance;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class TransformationAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
@@ -26,7 +27,7 @@ public final class TransformationAttachments {
     private static final StreamCodec<RegistryFriendlyByteBuf, RemoteTransformationInstance> REMOTE_INSTANCE_STREAM_CODEC =
             ByteBufCodecs.collection(ArrayList::new, TRANSFORMATION_STREAM_CODEC)
                     .map(
-                            transformations -> new RemoteTransformationInstance(transformations),
+                            RemoteTransformationInstance::new,
                             instance -> new ArrayList<>(instance.transformations()));
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<ServerTransformationInstance>> SERVER =
@@ -53,33 +54,33 @@ public final class TransformationAttachments {
         ATTACHMENT_TYPES.register(modEventBus);
     }
 
-    public static List<Transformation> serverTransformations(net.minecraft.world.entity.LivingEntity entity) {
+    public static List<Transformation> serverTransformations(LivingEntity entity) {
         return entity.getData(SERVER).transformations();
     }
 
     public static void setServerTransformations(
-            net.minecraft.world.entity.LivingEntity entity,
+            LivingEntity entity,
             List<Transformation> transformations) {
         entity.setData(SERVER, new ServerTransformationInstance(transformations));
         entity.setData(REMOTE, new RemoteTransformationInstance(transformations));
     }
 
-    public static List<Transformation> remoteTransformations(net.minecraft.world.entity.LivingEntity entity) {
+    public static List<Transformation> remoteTransformations(LivingEntity entity) {
         return entity.getData(REMOTE).transformations();
     }
 
     public static void setRemoteTransformations(
-            net.minecraft.world.entity.LivingEntity entity,
+            LivingEntity entity,
             List<Transformation> transformations) {
         entity.setData(REMOTE, new RemoteTransformationInstance(transformations));
     }
 
-    public static List<Transformation> clientTransformations(net.minecraft.world.entity.LivingEntity entity) {
+    public static List<Transformation> clientTransformations(LivingEntity entity) {
         return entity.getData(CLIENT).transformations();
     }
 
     public static void setClientTransformations(
-            net.minecraft.world.entity.LivingEntity entity,
+            LivingEntity entity,
             List<Transformation> transformations) {
         entity.setData(CLIENT, new ClientTransformationInstance(transformations));
     }

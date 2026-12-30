@@ -1,11 +1,10 @@
 package net.foxyas.transformations.api.instance;
 
-import java.util.List;
-
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.foxyas.transformations.api.Transformation;
+
+import java.util.List;
 
 public final class ServerTransformationInstance implements TransformationInstance {
     public static final ServerTransformationInstance EMPTY = new ServerTransformationInstance(List.of());
