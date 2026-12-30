@@ -31,7 +31,7 @@ public final class ProcessTransformation {
 
     public static void setFrom(LivingEntity entity, ResourceKey<Transformation> key) {
         Transformation transformation = getFrom(entity.level(), key)
-                .orElseThrow(() -> new IllegalArgumentException("Unknown transformation: " + key.location()));
+                .orElseThrow(() -> new IllegalArgumentException("Unknown transformation: " + key.identifier()));
         set(entity, List.of(transformation));
     }
 
@@ -55,7 +55,7 @@ public final class ProcessTransformation {
 
     public static void addFrom(LivingEntity entity, ResourceKey<Transformation> key) {
         Transformation transformation = getFrom(entity.level(), key)
-                .orElseThrow(() -> new IllegalArgumentException("Unknown transformation: " + key.location()));
+                .orElseThrow(() -> new IllegalArgumentException("Unknown transformation: " + key.identifier()));
         add(entity, transformation);
     }
 

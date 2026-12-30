@@ -21,7 +21,7 @@ public final class TransformationRegistries {
     public static final ResourceKey<Registry<TransformationRendererType<?>>> TRANSFORMATION_RENDERER_TYPES =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Transformations.MODID, "transformation_renderer_type"));
     public static final ResourceKey<Registry<Transformation>> TRANSFORMATIONS =
-            ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Transformations.MODID, "transformation"));
+            ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("transformation"));
 
     public static final Registry<TransformationType<?>> TRANSFORMATION_TYPE_REGISTRY =
             new RegistryBuilder<>(TRANSFORMATION_TYPES).create();
