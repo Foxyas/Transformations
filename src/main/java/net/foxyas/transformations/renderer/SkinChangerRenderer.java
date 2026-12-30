@@ -19,6 +19,10 @@ public record SkinChangerRenderer(String skin, Optional<String> modelType) imple
         this(skin, Optional.empty());
     }
 
+    public SkinChangerRenderer(String skin, String modelType) {
+        this(skin, Optional.of(modelType));
+    }
+
     @Override
     public TransformationRendererType<?> type() {
         return BuiltinTransformationRenderers.SKIN_CHANGER.get();
