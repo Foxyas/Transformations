@@ -2,7 +2,10 @@ package net.foxyas.transformations.api;
 
 import com.mojang.serialization.Codec;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -11,26 +14,26 @@ public abstract class Transformation {
     public static final Codec<Transformation> CODEC = TransformationType.CODEC;
 
     private Optional<Component> title = Optional.empty();
-    private Optional<Component> description = Optional.empty();
+    private List<Component> descriptions = List.of();
 
     public abstract TransformationType<? extends Transformation> type();
 
     public abstract TransformationRenderer renderer();
 
-    public final Optional<Component> title() {
+    public final Optional<Component> getTitle() {
         return title;
     }
 
-    public final Optional<Component> description() {
-        return description;
+    public final List<Component> getDescriptions() {
+        return descriptions;
     }
 
     public final void setTitle(Component title) {
         this.title = Optional.of(title);
     }
 
-    public final void setDescription(Component description) {
-        this.description = Optional.of(description);
+    public final void setDescriptions(List<Component> descriptions) {
+        this.descriptions = List.copyOf(descriptions);
     }
 
     public final Component getTitle(Identifier id) {
@@ -38,9 +41,27 @@ public abstract class Transformation {
                 .orElseGet(() -> Component.translatable(getDescriptionId(id)));
     }
 
-    public final Component getDescription(Identifier id) {
-        return description.filter(component -> !component.getString().isBlank())
-                .orElseGet(() -> Component.translatable(getDescriptionId(id) + ".description"));
+    /**
+     * Adds the description lines, like {@code Item#appendHoverText}.
+     * Override to add custom or dynamic lines; call super to keep the default ones.
+     */
+    public void appendDescription(Identifier id, Consumer<Component> builder) {
+        List<Component> custom = descriptions.stream()
+                .filter(component -> !component.getString().isBlank())
+                .toList();
+
+        if (custom.isEmpty()) {
+            builder.accept(Component.translatable(getDescriptionId(id) + ".description"));
+        } else {
+            custom.forEach(builder);
+        }
+    }
+
+    /** All description lines, including the ones added by subclasses. */
+    public final List<Component> getDescriptionLines(Identifier id) {
+        List<Component> lines = new ArrayList<>();
+        appendDescription(id, lines::add);
+        return List.copyOf(lines);
     }
 
     public static String getDescriptionId(Identifier id) {
@@ -48,11 +69,11 @@ public abstract class Transformation {
     }
 
     final TransformationMetadata metadata() {
-        return new TransformationMetadata(title, description);
+        return new TransformationMetadata(title, descriptions);
     }
 
     final void setMetadata(TransformationMetadata metadata) {
         title = metadata.title();
-        description = metadata.description();
+        descriptions = metadata.descriptions();
     }
 }

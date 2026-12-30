@@ -10,6 +10,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
+import java.util.List;
+
 public final class TransformationDatagen {
     private static final Identifier EXAMPLE_ID =
             Identifier.fromNamespaceAndPath(Transformations.MODID, "skin_changer_example");
@@ -25,7 +27,7 @@ public final class TransformationDatagen {
         event.add(TransformationRegistries.TRANSFORMATIONS, context -> {
             BasicTransformation transformation = new BasicTransformation(EXAMPLE_RENDERER);
             transformation.setTitle(Component.translatable(Transformation.getDescriptionId(EXAMPLE_ID)));
-            transformation.setDescription(Component.translatable(Transformation.getDescriptionId(EXAMPLE_ID) + ".description"));
+            transformation.setDescriptions(List.of(Component.translatable(Transformation.getDescriptionId(EXAMPLE_ID) + ".description")));
             context.register(EXAMPLE, transformation);
         });
     }
