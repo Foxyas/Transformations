@@ -2,6 +2,7 @@ package net.foxyas.transformations;
 
 import com.mojang.logging.LogUtils;
 import net.foxyas.transformations.command.TransformationCommand;
+import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.datagen.registry.BuiltinTransformationRenderers;
 import net.foxyas.transformations.datagen.registry.TransformationAttachments;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -83,6 +84,7 @@ public class Transformations {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(TransformationCommand::register);
+        NeoForge.EVENT_BUS.addListener(ProcessTransformation::onEntityJoin);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

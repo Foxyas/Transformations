@@ -12,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 public final class ProcessTransformation {
     private ProcessTransformation() {}
@@ -25,7 +26,26 @@ public final class ProcessTransformation {
             return;
         }
         List<Transformation> values = List.copyOf(transformations);
-        TransformationAttachments.set(entity, values);
+        TransformationInstance current = TransformationAttachments.get(entity);
+        var originalValues = AttributeTransformationProcessor.apply(entity, current, values);
+        TransformationAttachments.set(entity, new TransformationInstance(values, originalValues));
+    }
+
+    public static void reapply(LivingEntity entity) {
+        if (entity.level().isClientSide()) {
+            return;
+        }
+        TransformationInstance current = TransformationAttachments.get(entity);
+        var originalValues = AttributeTransformationProcessor.apply(
+                entity, current, current.transformations());
+        TransformationAttachments.set(
+                entity, new TransformationInstance(current.transformations(), originalValues));
+    }
+
+    public static void onEntityJoin(EntityJoinLevelEvent event) {
+        if (event.getEntity() instanceof LivingEntity entity && !event.getLevel().isClientSide()) {
+            reapply(entity);
+        }
     }
 
     public static void setFrom(LivingEntity entity, ResourceKey<Transformation> key) {

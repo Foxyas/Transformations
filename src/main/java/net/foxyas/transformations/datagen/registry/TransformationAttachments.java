@@ -47,6 +47,10 @@ public final class TransformationAttachments {
     }
 
     public static void set(LivingEntity entity, List<Transformation> transformations) {
-        entity.setData(TRANSFORMATIONS, new TransformationInstance(transformations));
+        set(entity, new TransformationInstance(transformations));
+    }
+
+    public static void set(LivingEntity entity, TransformationInstance instance) {
+        entity.setData(TRANSFORMATIONS, instance);
     }
 }
