@@ -21,12 +21,11 @@ public final class ProcessTransformation {
     }
 
     public static void set(LivingEntity entity, Collection<Transformation> transformations) {
-        List<Transformation> values = List.copyOf(transformations);
         if (entity.level().isClientSide()) {
-            TransformationAttachments.setClientTransformations(entity, values);
-        } else {
-            TransformationAttachments.setServerTransformations(entity, values);
+            return;
         }
+        List<Transformation> values = List.copyOf(transformations);
+        TransformationAttachments.set(entity, values);
     }
 
     public static void setFrom(LivingEntity entity, ResourceKey<Transformation> key) {
@@ -42,9 +41,7 @@ public final class ProcessTransformation {
     }
 
     public static List<Transformation> get(LivingEntity entity) {
-        return entity.level().isClientSide()
-                ? TransformationAttachments.clientTransformations(entity)
-                : TransformationAttachments.serverTransformations(entity);
+        return TransformationAttachments.get(entity).transformations();
     }
 
     public static void add(LivingEntity entity, Transformation transformation) {

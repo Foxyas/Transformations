@@ -2,8 +2,8 @@ package net.foxyas.transformations;
 
 import java.util.Optional;
 
+import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
-import net.foxyas.transformations.registry.TransformationAttachments;
 import net.foxyas.transformations.renderer.SkinChangerRenderer;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.Minecraft;
@@ -50,7 +50,7 @@ public class TransformationsClient {
                     return;
                 }
 
-                for (Transformation transformation : TransformationAttachments.remoteTransformations(avatar)) {
+                for (Transformation transformation : ProcessTransformation.get(avatar)) {
                     if (transformation.renderer() instanceof SkinChangerRenderer skinChanger) {
                         renderState.skin = renderState.skin.with(new PlayerSkin.Patch(
                                 Optional.of(new ClientAsset.ResourceTexture(skinChanger.skin())),
