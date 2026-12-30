@@ -3,8 +3,8 @@ package net.foxyas.transformations;
 import com.mojang.logging.LogUtils;
 import net.foxyas.transformations.command.TransformationCommand;
 import net.foxyas.transformations.datagen.TransformationDatagen;
-import net.foxyas.transformations.registry.BuiltinTransformationRenderers;
-import net.foxyas.transformations.registry.TransformationAttachments;
+import net.foxyas.transformations.datagen.registry.BuiltinTransformationRenderers;
+import net.foxyas.transformations.datagen.registry.TransformationAttachments;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -68,7 +68,6 @@ public class Transformations {
     public Transformations(IEventBus modEventBus, ModContainer modContainer) {
         BuiltinTransformationRenderers.register(modEventBus);
         TransformationAttachments.register(modEventBus);
-        modEventBus.addListener(TransformationDatagen::gather);
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);

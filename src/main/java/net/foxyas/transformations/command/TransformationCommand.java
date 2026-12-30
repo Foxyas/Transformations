@@ -4,10 +4,11 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
-import net.foxyas.transformations.registry.TransformationRegistries;
+import net.foxyas.transformations.datagen.registry.TransformationRegistries;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
@@ -21,7 +22,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public final class TransformationCommand {
     private static final SimpleCommandExceptionType UNKNOWN_TRANSFORMATION =
-            new SimpleCommandExceptionType(Component.literal("Unknown transformation"));
+            new SimpleCommandExceptionType(Component.translatable("commands.transformations.transformation.unknown"));
 
     private TransformationCommand() {}
 
@@ -50,10 +51,49 @@ public final class TransformationCommand {
                                             players.forEach(player -> ProcessTransformation.set(
                                                     player, List.of(transformation)));
                                             context.getSource().sendSuccess(
-                                                    () -> Component.literal("Set transformation " + key.identifier()
-                                                            + " for " + players.size() + " player(s)."),
+                                                    () -> Component.translatable(
+                                                            "commands.transformations.transformation.set.success",
+                                                            key.identifier().toString(), players.size()),
                                                     true);
                                             return players.size();
-                                        })))));
+                                        }))))
+                .then(Commands.literal("clear")
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .executes(context -> {
+                                    var players = EntityArgument.getPlayers(context, "targets");
+                                    players.forEach(ProcessTransformation::clear);
+                                    context.getSource().sendSuccess(
+                                            () -> Component.translatable(
+                                                    "commands.transformations.transformation.clear.success",
+                                                    players.size()),
+                                            true);
+                                    return players.size();
+                                })))
+                .then(Commands.literal("get")
+                        .then(Commands.argument("target", EntityArgument.player())
+                                .executes(context -> {
+                                    var player = EntityArgument.getPlayer(context, "target");
+                                    var registry = context.getSource().getLevel().registryAccess()
+                                            .lookupOrThrow(TransformationRegistries.TRANSFORMATIONS);
+                                    var transformations = ProcessTransformation.get(player);
+                                    // Compare with equals: saved transformations are copies of the registry ones
+                                    String names = transformations.stream()
+                                            .map(value -> registry.entrySet().stream()
+                                                    .filter(entry -> entry.getValue().equals(value))
+                                                    .map(entry -> entry.getKey().identifier().toString())
+                                                    .findFirst()
+                                                    .orElse("?"))
+                                            .collect(Collectors.joining(", "));
+                                    context.getSource().sendSuccess(
+                                            () -> names.isEmpty()
+                                                    ? Component.translatable(
+                                                    "commands.transformations.transformation.get.empty",
+                                                    player.getScoreboardName())
+                                                    : Component.translatable(
+                                                    "commands.transformations.transformation.get.success",
+                                                    player.getScoreboardName(), names),
+                                            false);
+                                    return transformations.size();
+                                }))));
     }
 }

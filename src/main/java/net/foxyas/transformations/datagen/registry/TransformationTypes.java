@@ -1,4 +1,4 @@
-package net.foxyas.transformations.registry;
+package net.foxyas.transformations.datagen.registry;
 
 import com.mojang.serialization.MapCodec;
 

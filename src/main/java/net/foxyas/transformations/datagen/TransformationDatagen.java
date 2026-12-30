@@ -4,7 +4,7 @@ import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.BasicTransformation;
 import net.foxyas.transformations.api.Transformation;
 import net.foxyas.transformations.renderer.SkinChangerRenderer;
-import net.foxyas.transformations.registry.TransformationRegistries;
+import net.foxyas.transformations.datagen.registry.TransformationRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;

@@ -1,4 +1,4 @@
-package net.foxyas.transformations.registry;
+package net.foxyas.transformations.datagen.registry;
 
 import net.foxyas.transformations.api.TransformationRendererType;
 import net.foxyas.transformations.renderer.CustomRenderer;

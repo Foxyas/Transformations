@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Optional;
 
 import net.foxyas.transformations.api.instance.TransformationInstance;
-import net.foxyas.transformations.registry.TransformationAttachments;
-import net.foxyas.transformations.registry.TransformationRegistries;
+import net.foxyas.transformations.datagen.registry.TransformationAttachments;
+import net.foxyas.transformations.datagen.registry.TransformationRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.LivingEntity;
