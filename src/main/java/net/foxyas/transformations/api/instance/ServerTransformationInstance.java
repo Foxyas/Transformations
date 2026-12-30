@@ -7,13 +7,20 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.foxyas.transformations.api.Transformation;
 
-public record ServerTransformationInstance(List<Transformation> transformations) implements TransformationInstance {
+public final class ServerTransformationInstance implements TransformationInstance {
     public static final ServerTransformationInstance EMPTY = new ServerTransformationInstance(List.of());
     public static final MapCodec<ServerTransformationInstance> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Transformation.CODEC.listOf().fieldOf("transformations").forGetter(ServerTransformationInstance::transformations)
     ).apply(instance, ServerTransformationInstance::new));
 
-    public ServerTransformationInstance {
-        transformations = List.copyOf(transformations);
+    private final List<Transformation> transformations;
+
+    public ServerTransformationInstance(List<Transformation> transformations) {
+        this.transformations = List.copyOf(transformations);
+    }
+
+    @Override
+    public List<Transformation> transformations() {
+        return transformations;
     }
 }

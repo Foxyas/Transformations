@@ -25,7 +25,9 @@ public final class TransformationAttachments {
             ByteBufCodecs.fromCodecWithRegistries(Transformation.CODEC);
     private static final StreamCodec<RegistryFriendlyByteBuf, RemoteTransformationInstance> REMOTE_INSTANCE_STREAM_CODEC =
             ByteBufCodecs.collection(ArrayList::new, TRANSFORMATION_STREAM_CODEC)
-                    .map(RemoteTransformationInstance::new, RemoteTransformationInstance::transformations);
+                    .map(
+                            transformations -> new RemoteTransformationInstance(transformations),
+                            instance -> new ArrayList<>(instance.transformations()));
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<ServerTransformationInstance>> SERVER =
             ATTACHMENT_TYPES.register("server_transformations",

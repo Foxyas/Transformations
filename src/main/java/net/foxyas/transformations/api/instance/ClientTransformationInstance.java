@@ -4,10 +4,17 @@ import java.util.List;
 
 import net.foxyas.transformations.api.Transformation;
 
-public record ClientTransformationInstance(List<Transformation> transformations) implements TransformationInstance {
+public final class ClientTransformationInstance implements TransformationInstance {
     public static final ClientTransformationInstance EMPTY = new ClientTransformationInstance(List.of());
 
-    public ClientTransformationInstance {
-        transformations = List.copyOf(transformations);
+    private final List<Transformation> transformations;
+
+    public ClientTransformationInstance(List<Transformation> transformations) {
+        this.transformations = List.copyOf(transformations);
+    }
+
+    @Override
+    public List<Transformation> transformations() {
+        return transformations;
     }
 }
