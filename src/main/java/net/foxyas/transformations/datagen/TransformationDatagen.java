@@ -16,7 +16,7 @@ public final class TransformationDatagen {
                     Identifier.fromNamespaceAndPath(Transformations.MODID, "skin_changer_example"));
 
     private static final SkinChangerRenderer EXAMPLE_RENDERER =
-            new SkinChangerRenderer("transformations:textures/entity/example_skin.png");
+            new SkinChangerRenderer("transformations:entity/example_skin");
 
     private TransformationDatagen() {}
 
