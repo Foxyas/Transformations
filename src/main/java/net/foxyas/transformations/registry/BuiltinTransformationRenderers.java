@@ -22,5 +22,6 @@ public final class BuiltinTransformationRenderers {
 
     public static void register(IEventBus modEventBus) {
         TransformationRegistries.register(modEventBus);
+        BuiltinTransformationTypes.register();
     }
 }

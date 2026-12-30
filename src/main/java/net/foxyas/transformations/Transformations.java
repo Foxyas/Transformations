@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import net.foxyas.transformations.datagen.TransformationDatagen;
 import net.foxyas.transformations.registry.BuiltinTransformationRenderers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -68,6 +69,7 @@ public class Transformations {
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public Transformations(IEventBus modEventBus, ModContainer modContainer) {
         BuiltinTransformationRenderers.register(modEventBus);
+        modEventBus.addListener(TransformationDatagen::gather);
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
