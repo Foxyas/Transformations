@@ -4,7 +4,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
@@ -17,6 +16,7 @@ import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
@@ -53,7 +53,7 @@ public final class TransformationCommand {
                                             context.getSource().sendSuccess(
                                                     () -> Component.translatable(
                                                             "commands.transformations.transformation.set.success",
-                                                            key.identifier().toString(), players.size()),
+                                                            transformation.getTitle(key.identifier()), players.size()),
                                                     true);
                                             return players.size();
                                         }))))
@@ -77,15 +77,22 @@ public final class TransformationCommand {
                                             .lookupOrThrow(TransformationRegistries.TRANSFORMATIONS);
                                     var transformations = ProcessTransformation.get(player);
                                     // Compare with equals: saved transformations are copies of the registry ones
-                                    String names = transformations.stream()
-                                            .map(value -> registry.entrySet().stream()
-                                                    .filter(entry -> entry.getValue().equals(value))
-                                                    .map(entry -> entry.getKey().identifier().toString())
-                                                    .findFirst()
-                                                    .orElse("?"))
-                                            .collect(Collectors.joining(", "));
+                                    MutableComponent names = Component.empty();
+                                    boolean first = true;
+                                    for (Transformation value : transformations) {
+                                        Component title = registry.entrySet().stream()
+                                                .filter(entry -> entry.getValue().equals(value))
+                                                .map(entry -> value.getTitle(entry.getKey().identifier()))
+                                                .findFirst()
+                                                .orElse(Component.literal("?"));
+                                        if (!first) {
+                                            names.append(", ");
+                                        }
+                                        names.append(title);
+                                        first = false;
+                                    }
                                     context.getSource().sendSuccess(
-                                            () -> names.isEmpty()
+                                            () -> transformations.isEmpty()
                                                     ? Component.translatable(
                                                     "commands.transformations.transformation.get.empty",
                                                     player.getScoreboardName())

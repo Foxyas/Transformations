@@ -1,7 +1,9 @@
 package net.foxyas.transformations.datagen.lang;
 
 import net.foxyas.transformations.Transformations;
+import net.foxyas.transformations.api.Transformation;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 
 public class ENLanguageProvider extends ModLanguageProvider {
 
@@ -14,6 +16,10 @@ public class ENLanguageProvider extends ModLanguageProvider {
         addBlockFromId(Transformations.EXAMPLE_BLOCK);
         addItemFromId(Transformations.EXAMPLE_ITEM);
         add("itemGroup." + MODID, "Transformations");
+        String exampleDescriptionId = Transformation.getDescriptionId(
+                Identifier.fromNamespaceAndPath(MODID, "skin_changer_example"));
+        add(exampleDescriptionId, "Skin Changer Example");
+        add(exampleDescriptionId + ".description", "An example transformation that changes the player's skin.");
 
         addCommand("transformation.unknown", "Unknown transformation");
         addCommand("transformation.set.success", "Set transformation %s for %s player(s).");

@@ -2,7 +2,6 @@ package net.foxyas.transformations;
 
 import com.mojang.logging.LogUtils;
 import net.foxyas.transformations.command.TransformationCommand;
-import net.foxyas.transformations.datagen.TransformationDatagen;
 import net.foxyas.transformations.datagen.registry.BuiltinTransformationRenderers;
 import net.foxyas.transformations.datagen.registry.TransformationAttachments;
 import net.minecraft.core.registries.BuiltInRegistries;
