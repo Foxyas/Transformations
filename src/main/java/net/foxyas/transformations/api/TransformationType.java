@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.datafixers.util.Pair;
 
-import net.foxyas.transformations.datagen.registry.TransformationRegistries;
+import net.foxyas.transformations.registry.TransformationRegistries;
 
 public record TransformationType<T extends Transformation>(MapCodec<T> payloadCodec) {
     public static final Codec<Transformation> CODEC =

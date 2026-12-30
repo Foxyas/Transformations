@@ -1,4 +1,4 @@
-package net.foxyas.transformations.datagen.registry;
+package net.foxyas.transformations.registry;
 
 import com.mojang.serialization.Codec;
 
@@ -16,30 +16,34 @@ import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 
 public final class TransformationRegistries {
-    public static final ResourceKey<Registry<TransformationType<?>>> TRANSFORMATION_TYPES =
+
+    public static final ResourceKey<Registry<TransformationType<?>>> TRANSFORMATION_TYPES_KEY =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Transformations.MODID, "transformation_type"));
-    public static final ResourceKey<Registry<TransformationRendererType<?>>> TRANSFORMATION_RENDERER_TYPES =
+
+    public static final ResourceKey<Registry<TransformationRendererType<?>>> TRANSFORMATION_RENDERER_TYPES_KEY =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Transformations.MODID, "transformation_renderer_type"));
+
     public static final ResourceKey<Registry<Transformation>> TRANSFORMATIONS =
             ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("transformation"));
 
     public static final Registry<TransformationType<?>> TRANSFORMATION_TYPE_REGISTRY =
-            new RegistryBuilder<>(TRANSFORMATION_TYPES).create();
-    public static final Registry<TransformationRendererType<?>> TRANSFORMATION_RENDERER_TYPE_REGISTRY =
-            new RegistryBuilder<>(TRANSFORMATION_RENDERER_TYPES).create();
+            new RegistryBuilder<>(TRANSFORMATION_TYPES_KEY).create();
 
-    static final DeferredRegister<TransformationType<?>> TRANSFORMATION_TYPE_ENTRIES =
-            DeferredRegister.create(TRANSFORMATION_TYPES, Transformations.MODID);
-    static final DeferredRegister<TransformationRendererType<?>> TRANSFORMATION_RENDERER_TYPE_ENTRIES =
-            DeferredRegister.create(TRANSFORMATION_RENDERER_TYPES, Transformations.MODID);
+    public static final Registry<TransformationRendererType<?>> TRANSFORMATION_RENDERER_TYPE_REGISTRY =
+            new RegistryBuilder<>(TRANSFORMATION_RENDERER_TYPES_KEY).create();
+
+    static final DeferredRegister<TransformationType<?>> TRANSFORMATION_TYPES =
+            DeferredRegister.create(TRANSFORMATION_TYPES_KEY, Transformations.MODID);
+    static final DeferredRegister<TransformationRendererType<?>> TRANSFORMATION_RENDERER_TYPES =
+            DeferredRegister.create(TRANSFORMATION_RENDERER_TYPES_KEY, Transformations.MODID);
 
     private TransformationRegistries() {}
 
     static void register(IEventBus modEventBus) {
         modEventBus.addListener(TransformationRegistries::createRegistries);
         modEventBus.addListener(TransformationRegistries::registerDatapackRegistries);
-        TRANSFORMATION_TYPE_ENTRIES.register(modEventBus);
-        TRANSFORMATION_RENDERER_TYPE_ENTRIES.register(modEventBus);
+        TRANSFORMATION_TYPES.register(modEventBus);
+        TRANSFORMATION_RENDERER_TYPES.register(modEventBus);
     }
 
     private static void createRegistries(NewRegistryEvent event) {

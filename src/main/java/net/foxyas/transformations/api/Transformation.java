@@ -18,7 +18,7 @@ public abstract class Transformation {
 
     public abstract TransformationType<? extends Transformation> type();
 
-    public abstract TransformationRenderer renderer();
+    public abstract TransformationRenderer getRenderer();
 
     public final Optional<Component> getTitle() {
         return title;

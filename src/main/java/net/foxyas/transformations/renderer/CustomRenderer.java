@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 
 import net.foxyas.transformations.api.TransformationRenderer;
 import net.foxyas.transformations.api.TransformationRendererType;
-import net.foxyas.transformations.datagen.registry.BuiltinTransformationRenderers;
+import net.foxyas.transformations.registry.BuiltinTransformationRenderers;
 
 public enum CustomRenderer implements TransformationRenderer {
     INSTANCE;

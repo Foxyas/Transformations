@@ -1,0 +1,28 @@
+package net.foxyas.transformations.api;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.foxyas.transformations.registry.BuiltinTransformationTypes;
+
+public class VisualTransformation extends Transformation implements IVisualTransformation {
+    public static final MapCodec<VisualTransformation> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            TransformationRenderer.CODEC.fieldOf("renderer").forGetter(VisualTransformation::getRenderer)
+    ).apply(instance, VisualTransformation::new));
+
+    private final TransformationRenderer renderer;
+
+    public VisualTransformation(TransformationRenderer renderer) {
+        this.renderer = renderer;
+    }
+
+    @Override
+    public TransformationRenderer getRenderer() {
+        return renderer;
+    }
+
+    @Override
+    public TransformationType<?> type() {
+        return BuiltinTransformationTypes.VISUAL.get();
+    }
+}

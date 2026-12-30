@@ -13,7 +13,7 @@ public final class GatherData {
 
     @SubscribeEvent
     public static void gatherRegistryEntries(GatherDataRegistryEntriesEvent event) {
-        TransformationDatagen.gather(event);
+        TransformationsProvider.gather(event);
     }
 
     @SubscribeEvent

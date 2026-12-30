@@ -1,4 +1,4 @@
-package net.foxyas.transformations.datagen.registry;
+package net.foxyas.transformations.registry;
 
 import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.Transformation;
@@ -42,15 +42,15 @@ public final class TransformationAttachments {
         ATTACHMENT_TYPES.register(modEventBus);
     }
 
-    public static TransformationInstance get(LivingEntity entity) {
+    public static TransformationInstance getTransformationOf(LivingEntity entity) {
         return entity.getData(TRANSFORMATIONS);
     }
 
-    public static void set(LivingEntity entity, List<Transformation> transformations) {
-        set(entity, new TransformationInstance(transformations));
+    public static void setTransformationFor(LivingEntity entity, List<Transformation> transformations) {
+        setTransformationFor(entity, new TransformationInstance(transformations));
     }
 
-    public static void set(LivingEntity entity, TransformationInstance instance) {
+    public static void setTransformationFor(LivingEntity entity, TransformationInstance instance) {
         entity.setData(TRANSFORMATIONS, instance);
     }
 }

@@ -1,12 +1,11 @@
 package net.foxyas.transformations.api;
 
-import java.util.List;
-
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
-import net.foxyas.transformations.datagen.registry.BuiltinTransformationTypes;
+import net.foxyas.transformations.registry.BuiltinTransformationTypes;
 import net.foxyas.transformations.renderer.NoneRenderer;
+
+import java.util.List;
 
 public class AttributeTransformation extends Transformation {
     public static final MapCodec<AttributeTransformation> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -18,8 +17,8 @@ public class AttributeTransformation extends Transformation {
                     .forGetter(AttributeTransformation::baseValues)
     ).apply(instance, AttributeTransformation::new));
 
-    private final List<AttributeModifierData> modifiers;
-    private final List<AttributeBaseValue> baseValues;
+    protected final List<AttributeModifierData> modifiers;
+    protected final List<AttributeBaseValue> baseValues;
 
     public AttributeTransformation(List<AttributeModifierData> modifiers, List<AttributeBaseValue> baseValues) {
         this.modifiers = List.copyOf(modifiers);
@@ -35,7 +34,7 @@ public class AttributeTransformation extends Transformation {
     }
 
     @Override
-    public TransformationRenderer renderer() {
+    public TransformationRenderer getRenderer() {
         return NoneRenderer.INSTANCE;
     }
 

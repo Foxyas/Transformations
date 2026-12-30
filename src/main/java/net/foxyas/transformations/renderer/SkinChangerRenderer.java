@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.foxyas.transformations.api.TransformationRenderer;
 import net.foxyas.transformations.api.TransformationRendererType;
-import net.foxyas.transformations.datagen.registry.BuiltinTransformationRenderers;
+import net.foxyas.transformations.registry.BuiltinTransformationRenderers;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerModelType;
 

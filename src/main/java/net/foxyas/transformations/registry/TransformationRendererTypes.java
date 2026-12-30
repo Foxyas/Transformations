@@ -1,4 +1,4 @@
-package net.foxyas.transformations.datagen.registry;
+package net.foxyas.transformations.registry;
 
 import com.mojang.serialization.MapCodec;
 
@@ -11,7 +11,7 @@ public final class TransformationRendererTypes {
 
     public static <T extends TransformationRenderer> DeferredHolder<TransformationRendererType<?>, TransformationRendererType<T>> register(
             String name, MapCodec<T> codec) {
-        return TransformationRegistries.TRANSFORMATION_RENDERER_TYPE_ENTRIES.register(
+        return TransformationRegistries.TRANSFORMATION_RENDERER_TYPES.register(
                 name, () -> new TransformationRendererType<>(codec));
     }
 }

@@ -13,9 +13,10 @@ public class ENLanguageProvider extends ModLanguageProvider {
 
     @Override
     protected void addTranslations() {
-        addBlockFromId(Transformations.EXAMPLE_BLOCK);
-        addItemFromId(Transformations.EXAMPLE_ITEM);
-        add("itemGroup." + MODID, "Transformations");
+//        addBlockFromId(Transformations.EXAMPLE_BLOCK);
+//        addItemFromId(Transformations.EXAMPLE_ITEM);
+//        add("itemGroup." + MODID, "Transformations");
+
         String exampleDescriptionId = Transformation.getDescriptionId(
                 Identifier.fromNamespaceAndPath(MODID, "skin_changer_example"));
         add(exampleDescriptionId, "Skin Changer Example");
