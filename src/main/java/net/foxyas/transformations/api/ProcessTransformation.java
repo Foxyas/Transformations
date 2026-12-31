@@ -1,5 +1,8 @@
 package net.foxyas.transformations.api;
 
+import org.jspecify.annotations.Nullable;
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.CompoundTag;
 import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.instance.TransformationInstance;
 import net.foxyas.transformations.registry.TransformationAttachments;
@@ -22,11 +25,41 @@ public final class ProcessTransformation {
     private ProcessTransformation() {
     }
 
+    /** Sets the transformations and keeps all the extra data. */
     public static void setTransformations(LivingEntity entity, Collection<Transformation> transformations) {
+        setTransformations(entity, transformations, null);
+    }
+
+    /**
+     * Sets the transformations, keeping only some keys of the previous extra data.
+     *
+     * @param keysToKeep {@code null} keeps everything, an empty collection keeps nothing
+     */
+    public static void setTransformations(
+            LivingEntity entity,
+            Collection<Transformation> transformations,
+            @Nullable Collection<String> keysToKeep
+    ) {
         List<Transformation> values = List.copyOf(transformations);
         TransformationInstance current = TransformationAttachments.getTransformationOf(entity);
         var originalValues = AttributeTransformationProcessor.apply(entity, current, values);
-        setTransformationInstance(entity, new TransformationInstance(values, originalValues));
+        CompoundTag extraData = keepKeys(current.extraData(), keysToKeep);
+        setTransformationInstance(entity, new TransformationInstance(values, originalValues, extraData));
+    }
+
+    private static CompoundTag keepKeys(CompoundTag source, @Nullable Collection<String> keys) {
+        if (keys == null) {
+            return source.copy();
+        }
+
+        CompoundTag result = new CompoundTag();
+        for (String key : keys) {
+            Tag value = source.get(key);
+            if (value != null) {
+                result.put(key, value.copy());
+            }
+        }
+        return result;
     }
 
     public static void setTransformationInstance(LivingEntity entity, TransformationInstance instance) {
@@ -75,7 +108,11 @@ public final class ProcessTransformation {
     }
 
     public static void clearTransformationOf(LivingEntity entity) {
-        setTransformations(entity, List.of());
+        clearTransformationOf(entity, null);
+    }
+
+    public static void clearTransformationOf(LivingEntity entity, @Nullable Collection<String> keysToKeep) {
+        setTransformations(entity, List.of(), keysToKeep);
     }
 
     public static void reapply(LivingEntity entity) {
@@ -86,7 +123,7 @@ public final class ProcessTransformation {
         var originalValues = AttributeTransformationProcessor.apply(
                 entity, current, current.transformations());
         TransformationAttachments.setTransformationFor(
-                entity, new TransformationInstance(current.transformations(), originalValues));
+                entity, new TransformationInstance(current.transformations(), originalValues, current.extraData()));
     }
 
     @SubscribeEvent

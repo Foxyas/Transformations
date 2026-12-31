@@ -1,5 +1,8 @@
 package net.foxyas.transformations.command;
 
+import org.jspecify.annotations.Nullable;
+import net.minecraft.commands.arguments.StringArgument;
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -39,35 +42,29 @@ public final class TransformationCommand {
         dispatcher.register(Commands.literal("transformation")
                 .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("set")
-                        .then(Commands.argument("transformation", IdentifierArgument.id())
-                                .suggests(SuggestionProviders.serverOnly((server, context, builder) ->
-                                        SuggestionContext.suggestResource(
-                                                context.getSource().level().registryAccess()
-                                                        .lookupOrThrow(TransformationRegistries.TRANSFORMATIONS)
-                                                        .keySet(),
-                                                builder)))
-                                .executes(context -> executeSet(
-                                        context,
-                                        List.of(context.getSource().getPlayerOrException()))))
+                        .then(transformationArgument(
+                                context -> List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.argument("targets", EntityArgument.players())
-                                .then(Commands.argument("transformation", IdentifierArgument.id())
-                                        .suggests(SuggestionProviders.serverOnly((server, context, builder) ->
-                                                SuggestionContext.suggestResource(
-                                                        context.getSource().level().registryAccess()
-                                                                .lookupOrThrow(TransformationRegistries.TRANSFORMATIONS)
-                                                                .keySet(),
-                                                        builder)))
-                                        .executes(context -> executeSet(
-                                                context,
-                                                EntityArgument.getPlayers(context, "targets"))))))
+                                .then(transformationArgument(
+                                        context -> EntityArgument.getPlayers(context, "targets")))))
                 .then(Commands.literal("clear")
                         .executes(context -> executeClear(
                                 context,
-                                List.of(context.getSource().getPlayerOrException())))
+                                List.of(context.getSource().getPlayerOrException()),
+                                null))
+                        .then(keepArgument((context, keys) -> executeClear(
+                                context,
+                                List.of(context.getSource().getPlayerOrException()),
+                                keys)))
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(context -> executeClear(
                                         context,
-                                        EntityArgument.getPlayers(context, "targets")))))
+                                        EntityArgument.getPlayers(context, "targets"),
+                                        null))
+                                .then(keepArgument((context, keys) -> executeClear(
+                                        context,
+                                        EntityArgument.getPlayers(context, "targets"),
+                                        keys)))))
                 .then(Commands.literal("get")
                         .executes(context -> executeGet(
                                 context,
@@ -78,9 +75,45 @@ public final class TransformationCommand {
                                         EntityArgument.getPlayer(context, "target"))))));
     }
 
+    private static ArgumentBuilder<CommandSourceStack, ?> transformationArgument(Targets targets) {
+        return Commands.argument("transformation", IdentifierArgument.id())
+                .suggests(SuggestionProviders.serverOnly((server, context, builder) ->
+                        SuggestionContext.suggestResource(
+                                context.getSource().level().registryAccess()
+                                        .lookupOrThrow(TransformationRegistries.TRANSFORMATIONS)
+                                        .keySet(),
+                                builder)))
+                .executes(context -> executeSet(context, targets.get(context), null))
+                .then(keepArgument((context, keys) -> executeSet(context, targets.get(context), keys)));
+    }
+
+    /** {@code keep <key> [key...]}, or {@code keep none} to drop all the extra data. */
+    private static ArgumentBuilder<CommandSourceStack, ?> keepArgument(KeepAction action) {
+        return Commands.literal("keep")
+                .then(Commands.argument("keys", StringArgument.greedyString())
+                        .executes(context -> {
+                            String input = StringArgument.getString(context, "keys").trim();
+                            List<String> keys = input.equals("none")
+                                    ? List.of()
+                                    : List.of(input.split("\\s+"));
+                            return action.run(context, keys);
+                        }));
+    }
+
+    @FunctionalInterface
+    private interface Targets {
+        Collection<ServerPlayer> get(CommandContext<CommandSourceStack> context) throws CommandSyntaxException;
+    }
+
+    @FunctionalInterface
+    private interface KeepAction {
+        int run(CommandContext<CommandSourceStack> context, List<String> keys) throws CommandSyntaxException;
+    }
+
     private static int executeSet(
             CommandContext<CommandSourceStack> context,
-            Collection<ServerPlayer> players
+            Collection<ServerPlayer> players,
+            @Nullable List<String> keysToKeep
     ) throws CommandSyntaxException {
         ResourceKey<Transformation> key = ResourceKey.create(
                 TransformationRegistries.TRANSFORMATIONS,
@@ -90,7 +123,7 @@ public final class TransformationCommand {
                 .orElseThrow(UNKNOWN_TRANSFORMATION::create);
 
         players.forEach(player -> ProcessTransformation.setTransformations(
-                player, List.of(transformation)));
+                player, List.of(transformation), keysToKeep));
         context.getSource().sendSuccess(
                 () -> Component.translatable(
                         "commands.transformations.transformation.set.success",
@@ -101,9 +134,10 @@ public final class TransformationCommand {
 
     private static int executeClear(
             CommandContext<CommandSourceStack> context,
-            Collection<ServerPlayer> players
+            Collection<ServerPlayer> players,
+            @Nullable List<String> keysToKeep
     ) {
-        players.forEach(ProcessTransformation::clearTransformationOf);
+        players.forEach(player -> ProcessTransformation.clearTransformationOf(player, keysToKeep));
         context.getSource().sendSuccess(
                 () -> Component.translatable(
                         "commands.transformations.transformation.clear.success",

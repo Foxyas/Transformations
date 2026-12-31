@@ -3,6 +3,8 @@ package net.foxyas.transformations.api;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.foxyas.transformations.registry.BuiltinTransformationTypes;
+import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -18,7 +20,7 @@ public class VisualTransformation extends Transformation implements IVisualTrans
     }
 
     @Override
-    public TransformationRenderer getRenderer() {
+    public @NonNull TransformationRenderer getRenderer() {
         return renderer;
     }
 
