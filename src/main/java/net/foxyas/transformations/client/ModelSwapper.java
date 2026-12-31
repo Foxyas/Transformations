@@ -5,14 +5,15 @@ import java.util.Map;
 import java.util.Optional;
 
 import net.foxyas.transformations.Transformations;
+import net.foxyas.transformations.api.ICustomRenderer;
 import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
 import net.foxyas.transformations.api.instance.PlayerTailData;
 import net.foxyas.transformations.client.model.PlayerWithTailModel;
 import net.foxyas.transformations.client.model.TailModel;
 import net.foxyas.transformations.client.model.animate.SpringType;
-import net.foxyas.transformations.renderer.CustomRenderer;
-import net.foxyas.transformations.renderer.TailedRenderer;
+import net.foxyas.transformations.client.renderer.CustomRenderer;
+import net.foxyas.transformations.client.renderer.TailedRenderer;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -95,7 +96,7 @@ public final class ModelSwapper {
                 float verticalSpring = 0.0F;
 
                 for (Transformation transformation : ProcessTransformation.getTransformation(avatar)) {
-                    if (transformation.getRenderer() instanceof CustomRenderer renderer) {
+                    if (transformation.getRenderer() instanceof ICustomRenderer renderer) {
                         renderState.setRenderData(MODEL_KEY, renderer.model());
 
                         renderState.skin = renderState.skin.with(new PlayerSkin.Patch(

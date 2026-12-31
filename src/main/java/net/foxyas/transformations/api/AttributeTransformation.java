@@ -4,7 +4,7 @@ import java.util.Objects;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.foxyas.transformations.registry.BuiltinTransformationTypes;
-import net.foxyas.transformations.renderer.NoneRenderer;
+import net.foxyas.transformations.client.renderer.NoneRenderer;
 
 import java.util.List;
 

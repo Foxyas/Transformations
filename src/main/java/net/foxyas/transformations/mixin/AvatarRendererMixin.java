@@ -4,10 +4,11 @@ package net.foxyas.transformations.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
+import net.foxyas.transformations.api.ICustomRenderer;
 import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
 import net.foxyas.transformations.client.ModelSwapper;
-import net.foxyas.transformations.renderer.CustomRenderer;
+import net.foxyas.transformations.client.renderer.CustomRenderer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
@@ -36,7 +37,7 @@ public abstract class AvatarRendererMixin {
         PlayerModel result = null;
 
         for (Transformation transformation : ProcessTransformation.getTransformation(player)) {
-            if (transformation.getRenderer() instanceof CustomRenderer customRenderer) {
+            if (transformation.getRenderer() instanceof ICustomRenderer customRenderer) {
                 PlayerModel customModel = ModelSwapper.MODELS.get(customRenderer.model());
 
                 if (customModel != null)

@@ -1,8 +1,10 @@
-package net.foxyas.transformations.renderer;
+package net.foxyas.transformations.client.renderer;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.foxyas.transformations.api.ICustomRenderer;
+import net.foxyas.transformations.api.TransformationRenderer;
 import net.foxyas.transformations.api.TransformationRendererType;
 import net.foxyas.transformations.client.model.animate.SpringType;
 import net.foxyas.transformations.registry.BuiltinTransformationRenderers;
@@ -11,7 +13,7 @@ import net.minecraft.resources.Identifier;
 import java.util.List;
 import java.util.Objects;
 
-public class TailedRenderer extends CustomRenderer {
+public class TailedRenderer implements TransformationRenderer, ICustomRenderer {
     public record SpringConfig(SpringType springType, SpringType.Direction direction) {
         public static final Codec<SpringConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 SpringType.CODEC.fieldOf("spring_type").forGetter(SpringConfig::springType),
@@ -24,8 +26,8 @@ public class TailedRenderer extends CustomRenderer {
     );
 
     public static final MapCodec<TailedRenderer> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Identifier.CODEC.fieldOf("model").forGetter(CustomRenderer::model),
-            Identifier.CODEC.fieldOf("texture").forGetter(CustomRenderer::texture),
+            Identifier.CODEC.fieldOf("model").forGetter(TailedRenderer::model),
+            Identifier.CODEC.fieldOf("texture").forGetter(TailedRenderer::texture),
             SpringConfig.CODEC.listOf()
                     .optionalFieldOf("springs", DEFAULT_SPRINGS)
                     .forGetter(TailedRenderer::springs),
@@ -33,9 +35,11 @@ public class TailedRenderer extends CustomRenderer {
             Codec.BOOL.optionalFieldOf("apply_flying_scale", true).forGetter(TailedRenderer::applyFlyingScale)
     ).apply(instance, TailedRenderer::new));
 
-    private final List<SpringConfig> springs;
-    private final boolean applyDrag;
-    private final boolean applyFlyingScale;
+    protected final Identifier model;
+    protected final Identifier texture;
+    protected final List<SpringConfig> springs;
+    protected final boolean applyDrag;
+    protected final boolean applyFlyingScale;
 
     public TailedRenderer(
             Identifier model,
@@ -44,7 +48,9 @@ public class TailedRenderer extends CustomRenderer {
             boolean applyDrag,
             boolean applyFlyingScale
     ) {
-        super(model, texture);
+        super();
+        this.model = model;
+        this.texture = texture;
         this.springs = List.copyOf(Objects.requireNonNull(springs, "springs"));
         this.applyDrag = applyDrag;
         this.applyFlyingScale = applyFlyingScale;
@@ -52,6 +58,14 @@ public class TailedRenderer extends CustomRenderer {
 
     public TailedRenderer(Identifier model, Identifier texture) {
         this(model, texture, DEFAULT_SPRINGS, true, true);
+    }
+
+    public Identifier model() {
+        return model;
+    }
+
+    public Identifier texture() {
+        return texture;
     }
 
     public List<SpringConfig> springs() {

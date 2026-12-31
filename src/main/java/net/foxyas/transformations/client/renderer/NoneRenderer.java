@@ -1,4 +1,4 @@
-package net.foxyas.transformations.renderer;
+package net.foxyas.transformations.client.renderer;
 
 import com.mojang.serialization.MapCodec;
 

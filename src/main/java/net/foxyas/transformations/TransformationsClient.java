@@ -2,8 +2,8 @@ package net.foxyas.transformations;
 
 import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
-import net.foxyas.transformations.renderer.ComplexSkinChangerRenderer;
-import net.foxyas.transformations.renderer.SkinChangerRenderer;
+import net.foxyas.transformations.client.renderer.ComplexSkinChangerRenderer;
+import net.foxyas.transformations.client.renderer.SkinChangerRenderer;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.core.ClientAsset;
