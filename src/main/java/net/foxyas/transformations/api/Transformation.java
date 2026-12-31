@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -62,6 +63,19 @@ public abstract class Transformation {
         List<Component> lines = new ArrayList<>();
         appendDescription(id, lines::add);
         return List.copyOf(lines);
+    }
+
+    // Saved transformations are decoded copies, so compare them by content
+    @Override
+    public boolean equals(Object other) {
+        return this == other || other != null && getClass() == other.getClass()
+                && title.equals(((Transformation) other).title)
+                && descriptions.equals(((Transformation) other).descriptions);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getClass(), title, descriptions);
     }
 
     public static String getDescriptionId(Identifier id) {

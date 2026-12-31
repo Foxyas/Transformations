@@ -75,7 +75,7 @@ public final class ProcessTransformation {
     }
 
     public static void reapply(LivingEntity entity) {
-        if (entity.level().isClientSide()) {
+        if (entity.level().isClientSide() || !entity.hasData(TransformationAttachments.TRANSFORMATIONS)) {
             return;
         }
         TransformationInstance current = TransformationAttachments.getTransformationOf(entity);

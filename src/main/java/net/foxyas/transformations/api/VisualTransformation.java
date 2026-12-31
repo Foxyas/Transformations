@@ -1,5 +1,6 @@
 package net.foxyas.transformations.api;
 
+import java.util.Objects;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -19,6 +20,16 @@ public class VisualTransformation extends Transformation implements IVisualTrans
     @Override
     public TransformationRenderer getRenderer() {
         return renderer;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        return super.equals(other) && renderer.equals(((VisualTransformation) other).renderer);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), renderer);
     }
 
     @Override

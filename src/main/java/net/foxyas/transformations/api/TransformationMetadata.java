@@ -12,6 +12,6 @@ import net.minecraft.network.chat.ComponentSerialization;
 record TransformationMetadata(Optional<Component> title, List<Component> descriptions) {
     static final MapCodec<TransformationMetadata> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ComponentSerialization.CODEC.optionalFieldOf("title").forGetter(TransformationMetadata::title),
-            ComponentSerialization.CODEC.listOf().fieldOf("description").forGetter(TransformationMetadata::descriptions)
+            ComponentSerialization.CODEC.listOf().optionalFieldOf("description", List.of()).forGetter(TransformationMetadata::descriptions)
     ).apply(instance, TransformationMetadata::new));
 }

@@ -1,5 +1,6 @@
 package net.foxyas.transformations.api;
 
+import java.util.Objects;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.foxyas.transformations.registry.BuiltinTransformationTypes;
@@ -31,6 +32,16 @@ public class VisualWithAttributeTransformation extends AttributeTransformation i
     @Override
     public TransformationRenderer getRenderer() {
         return this.renderer;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        return super.equals(other) && renderer.equals(((VisualWithAttributeTransformation) other).renderer);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), renderer);
     }
 
     @Override

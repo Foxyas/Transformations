@@ -1,6 +1,5 @@
 package net.foxyas.transformations.api.instance;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,7 +35,7 @@ public class TransformationInstance {
     public TransformationInstance(
             List<Transformation> transformations,
             Map<Holder<Attribute>, Double> originalAttributeValues) {
-        this.transformations = new ArrayList<>(transformations);
+        this.transformations = List.copyOf(transformations);
         this.originalAttributeValues = new LinkedHashMap<>(originalAttributeValues);
     }
 

@@ -1,5 +1,6 @@
 package net.foxyas.transformations.api;
 
+import java.util.Objects;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.foxyas.transformations.registry.BuiltinTransformationTypes;
@@ -36,6 +37,17 @@ public class AttributeTransformation extends Transformation {
     @Override
     public TransformationRenderer getRenderer() {
         return NoneRenderer.INSTANCE;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        return super.equals(other) && modifiers.equals(((AttributeTransformation) other).modifiers)
+                && baseValues.equals(((AttributeTransformation) other).baseValues);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), modifiers, baseValues);
     }
 
     @Override
