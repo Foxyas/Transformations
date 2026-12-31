@@ -1,11 +1,11 @@
 package net.foxyas.transformations.api;
 
-import java.util.Objects;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.foxyas.transformations.registry.BuiltinTransformationTypes;
 
 import java.util.List;
+import java.util.Objects;
 
 public class VisualWithAttributeTransformation extends AttributeTransformation implements IVisualTransformation {
     public static final MapCodec<VisualWithAttributeTransformation> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(

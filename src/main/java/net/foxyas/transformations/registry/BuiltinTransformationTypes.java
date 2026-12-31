@@ -1,8 +1,8 @@
 package net.foxyas.transformations.registry;
 
-import net.foxyas.transformations.api.VisualTransformation;
 import net.foxyas.transformations.api.AttributeTransformation;
 import net.foxyas.transformations.api.TransformationType;
+import net.foxyas.transformations.api.VisualTransformation;
 import net.foxyas.transformations.api.VisualWithAttributeTransformation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 

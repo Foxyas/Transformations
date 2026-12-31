@@ -1,14 +1,14 @@
 package net.foxyas.transformations.api;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
 import net.foxyas.transformations.api.instance.TransformationInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public final class AttributeTransformationProcessor {
     private AttributeTransformationProcessor() {}

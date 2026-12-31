@@ -1,17 +1,16 @@
 package net.foxyas.transformations.api;
 
 import com.mojang.serialization.Codec;
+import net.foxyas.transformations.api.instance.TransformationInstance;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
-
-import net.foxyas.transformations.api.instance.TransformationInstance;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.LivingEntity;
 
 public abstract class Transformation {
     public static final Codec<Transformation> CODEC = TransformationType.CODEC;

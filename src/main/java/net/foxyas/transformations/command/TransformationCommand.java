@@ -4,10 +4,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
-
-import java.util.Collection;
-import java.util.List;
-
 import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
@@ -26,6 +22,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+import java.util.Collection;
+import java.util.List;
 
 @EventBusSubscriber(modid = Transformations.MODID)
 public final class TransformationCommand {

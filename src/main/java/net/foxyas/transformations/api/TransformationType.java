@@ -1,9 +1,8 @@
 package net.foxyas.transformations.api;
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import com.mojang.datafixers.util.Pair;
-
 import net.foxyas.transformations.registry.TransformationRegistries;
 
 public record TransformationType<T extends Transformation>(MapCodec<T> payloadCodec) {

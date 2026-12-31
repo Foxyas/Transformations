@@ -1,9 +1,5 @@
 package net.foxyas.transformations.client;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-
 import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.ICustomRenderer;
 import net.foxyas.transformations.api.ProcessTransformation;
@@ -12,7 +8,6 @@ import net.foxyas.transformations.api.instance.PlayerTailData;
 import net.foxyas.transformations.client.model.PlayerWithTailModel;
 import net.foxyas.transformations.client.model.TailModel;
 import net.foxyas.transformations.client.model.animate.SpringType;
-import net.foxyas.transformations.client.renderer.CustomRenderer;
 import net.foxyas.transformations.client.renderer.TailedRenderer;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.player.PlayerModel;
@@ -30,6 +25,10 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import org.jspecify.annotations.NonNull;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 
 @EventBusSubscriber(modid = Transformations.MODID, value = Dist.CLIENT)
 public final class ModelSwapper {

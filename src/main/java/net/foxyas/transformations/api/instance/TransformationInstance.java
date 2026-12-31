@@ -1,14 +1,7 @@
 package net.foxyas.transformations.api.instance;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.function.Consumer;
-
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.foxyas.transformations.api.AttributeBaseValue;
 import net.foxyas.transformations.api.Transformation;
 import net.minecraft.core.Holder;
@@ -18,6 +11,12 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.util.ValueIOSerializable;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Consumer;
 
 public class TransformationInstance implements ValueIOSerializable {
     public static final String EXTRA_DATA_KEY = "data";

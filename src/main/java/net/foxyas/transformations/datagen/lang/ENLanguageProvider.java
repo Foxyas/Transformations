@@ -1,6 +1,5 @@
 package net.foxyas.transformations.datagen.lang;
 
-import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.Transformation;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
