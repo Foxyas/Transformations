@@ -26,14 +26,18 @@ public final class ProcessTransformation {
         List<Transformation> values = List.copyOf(transformations);
         TransformationInstance current = TransformationAttachments.getTransformationOf(entity);
         var originalValues = AttributeTransformationProcessor.apply(entity, current, values);
-        setTransformationsInstance(entity, new TransformationInstance(values, originalValues));
+        setTransformationInstance(entity, new TransformationInstance(values, originalValues));
     }
 
-    public static void setTransformationsInstance(LivingEntity entity, TransformationInstance instance) {
+    public static void setTransformationInstance(LivingEntity entity, TransformationInstance instance) {
         if (entity.level().isClientSide()) {
             return;
         }
         TransformationAttachments.setTransformationFor(entity, instance);
+    }
+
+    public static void transformEntity(LivingEntity entity, TransformationInstance instance) {
+        setTransformationInstance(entity, instance);
     }
 
     public static void setFrom(LivingEntity entity, ResourceKey<Transformation> key) {

@@ -8,8 +8,10 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import net.foxyas.transformations.api.instance.TransformationInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.LivingEntity;
 
 public abstract class Transformation {
     public static final Codec<Transformation> CODEC = TransformationType.CODEC;
@@ -89,5 +91,23 @@ public abstract class Transformation {
     final void setMetadata(TransformationMetadata metadata) {
         title = metadata.title();
         descriptions = metadata.descriptions();
+    }
+
+    /**
+     * Called when this transformation is applied to an entity.
+     */
+    public void onTransform(LivingEntity entity, TransformationInstance instance) {
+    }
+
+    /**
+     * Called when this transformation is removed from an entity.
+     */
+    public void onUntransform(LivingEntity entity, TransformationInstance instance) {
+    }
+
+    /**
+     * Optional per-tick hook while this transformation is active on an entity.
+     */
+    public void tick(LivingEntity entity, TransformationInstance instance) {
     }
 }
