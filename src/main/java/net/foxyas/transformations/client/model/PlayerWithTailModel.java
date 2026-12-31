@@ -1,19 +1,22 @@
 package net.foxyas.transformations.client.model;
 
 import net.foxyas.transformations.Transformations;
+import net.foxyas.transformations.client.model.animate.HumanoidAnimator;
+import net.foxyas.transformations.client.model.animate.tail.CatTailInitAnimator;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
+
+import java.util.List;
 
 public class PlayerWithTailModel extends PlayerModel {
+	public static final Identifier ID = Identifier.fromNamespaceAndPath(Transformations.MODID, "player_with_tail");
+
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(
 			Identifier.fromNamespaceAndPath(Transformations.MODID, "player_with_tail"),
 			"main"
@@ -24,6 +27,7 @@ public class PlayerWithTailModel extends PlayerModel {
 	private final ModelPart tailSecondary;
 	private final ModelPart tailTertiary;
 	private final ModelPart tailQuaternary;
+	private final HumanoidAnimator<AvatarRenderState, PlayerModel> animator;
 
 	public PlayerWithTailModel(ModelPart root) {
 		super(root, true); // slim == true
@@ -32,6 +36,8 @@ public class PlayerWithTailModel extends PlayerModel {
 		this.tailSecondary = this.tailPrimary.getChild("TailSecondary");
 		this.tailTertiary = this.tailSecondary.getChild("TailTertiary");
 		this.tailQuaternary = this.tailTertiary.getChild("TailQuaternary");
+		this.animator = HumanoidAnimator.of((PlayerModel) this)
+				.addAnimator(new CatTailInitAnimator<>(this.tail, List.of(tailPrimary, tailSecondary, tailTertiary, tailQuaternary)));
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -105,17 +111,22 @@ public class PlayerWithTailModel extends PlayerModel {
 		return LayerDefinition.create(meshDefinition, 96, 96);
 	}
 
-	@Override
-	public void setupAnim(AvatarRenderState state) {
-		super.setupAnim(state);
-		resetTailPose();
+	public HumanoidAnimator<AvatarRenderState, PlayerModel> getAnimator() {
+		return animator;
+	}
 
-		float time = state.ageInTicks * 0.08F;
-		float sway = (float) Math.sin(time) * 0.06F;
-		this.tailPrimary.yRot += sway;
-		this.tailSecondary.yRot += sway * 1.15F;
-		this.tailTertiary.yRot += sway * 1.3F;
-		this.tailQuaternary.yRot += sway * 1.45F;
+	@Override
+	public void setupAnim(@NonNull AvatarRenderState state) {
+		super.setupAnim(state);
+		this.animator.setupAnim(state);
+//		resetTailPose();
+//
+//		float time = state.ageInTicks * 0.08F;
+//		float sway = (float) Math.sin(time) * 0.06F;
+//		this.tailPrimary.yRot += sway;
+//		this.tailSecondary.yRot += sway * 1.15F;
+//		this.tailTertiary.yRot += sway * 1.3F;
+//		this.tailQuaternary.yRot += sway * 1.45F;
 	}
 
 	private void resetTailPose() {

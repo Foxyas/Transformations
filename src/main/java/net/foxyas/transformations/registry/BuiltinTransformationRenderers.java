@@ -1,10 +1,7 @@
 package net.foxyas.transformations.registry;
 
 import net.foxyas.transformations.api.TransformationRendererType;
-import net.foxyas.transformations.renderer.ComplexSkinChangerRenderer;
-import net.foxyas.transformations.renderer.CustomRenderer;
-import net.foxyas.transformations.renderer.NoneRenderer;
-import net.foxyas.transformations.renderer.SkinChangerRenderer;
+import net.foxyas.transformations.renderer.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -24,6 +21,10 @@ public final class BuiltinTransformationRenderers {
     public static final DeferredHolder<TransformationRendererType<?>, TransformationRendererType<ComplexSkinChangerRenderer>> COMPLEX_SKIN_CHANGER =
             TransformationRegistries.TRANSFORMATION_RENDERER_TYPES.register(
                     "skin_changer_advanced", () -> new TransformationRendererType<>(ComplexSkinChangerRenderer.CODEC));
+
+    public static final DeferredHolder<TransformationRendererType<?>, TransformationRendererType<TailedRenderer>> TAILED =
+            TransformationRegistries.TRANSFORMATION_RENDERER_TYPES.register(
+                    "custom_tailed", () -> new TransformationRendererType<>(TailedRenderer.CODEC));
 
     private BuiltinTransformationRenderers() {
     }

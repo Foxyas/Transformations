@@ -32,9 +32,9 @@ public final class TransformationRegistries {
     public static final Registry<TransformationRendererType<?>> TRANSFORMATION_RENDERER_TYPE_REGISTRY =
             new RegistryBuilder<>(TRANSFORMATION_RENDERER_TYPES_KEY).create();
 
-    static final DeferredRegister<TransformationType<?>> TRANSFORMATION_TYPES =
+    public static final DeferredRegister<TransformationType<?>> TRANSFORMATION_TYPES =
             DeferredRegister.create(TRANSFORMATION_TYPES_KEY, Transformations.MODID);
-    static final DeferredRegister<TransformationRendererType<?>> TRANSFORMATION_RENDERER_TYPES =
+    public static final DeferredRegister<TransformationRendererType<?>> TRANSFORMATION_RENDERER_TYPES =
             DeferredRegister.create(TRANSFORMATION_RENDERER_TYPES_KEY, Transformations.MODID);
 
     private TransformationRegistries() {}
