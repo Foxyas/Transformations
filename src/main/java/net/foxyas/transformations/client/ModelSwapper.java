@@ -7,6 +7,7 @@ import java.util.Optional;
 import net.foxyas.transformations.Transformations;
 import net.foxyas.transformations.api.ProcessTransformation;
 import net.foxyas.transformations.api.Transformation;
+import net.foxyas.transformations.client.model.PlayerWithTailModel;
 import net.foxyas.transformations.client.model.TailModel;
 import net.foxyas.transformations.renderer.CustomRenderer;
 import net.minecraft.client.entity.ClientAvatarEntity;
@@ -36,6 +37,7 @@ public final class ModelSwapper {
     @SubscribeEvent
     static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(TailModel.LAYER, TailModel::createBodyLayer);
+        event.registerLayerDefinition(PlayerWithTailModel.LAYER, PlayerWithTailModel::createBodyLayer);
     }
 
     @SubscribeEvent
