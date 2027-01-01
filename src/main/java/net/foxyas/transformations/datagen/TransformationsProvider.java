@@ -1,13 +1,7 @@
 package net.foxyas.transformations.datagen;
 
-import java.util.List;
-
 import net.foxyas.transformations.Transformations;
-import net.foxyas.transformations.api.AttributeBaseValue;
-import net.foxyas.transformations.api.AttributeModifierData;
-import net.foxyas.transformations.api.Transformation;
-import net.foxyas.transformations.api.VisualTransformation;
-import net.foxyas.transformations.api.VisualWithAttributeTransformation;
+import net.foxyas.transformations.api.*;
 import net.foxyas.transformations.client.model.animate.SpringType;
 import net.foxyas.transformations.client.renderer.SkinChangerRenderer;
 import net.foxyas.transformations.client.renderer.TailedRenderer;
@@ -22,6 +16,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
+import java.util.List;
+
 public final class TransformationsProvider {
     private static final ResourceKey<Transformation> SKIN_EXAMPLE = key("skin_changer_example");
     private static final ResourceKey<Transformation> ATTRIBUTE_EXAMPLE = key("skin_changer_with_attributes_example");
@@ -35,7 +31,7 @@ public final class TransformationsProvider {
     }
 
     private static SingleRegistryBootstrap<Transformation> createTransformations() {
-        return DatapackRegistryBuilder.<Transformation>create(TransformationRegistries.TRANSFORMATIONS)
+        return DatapackRegistryBuilder.create(TransformationRegistries.TRANSFORMATIONS)
                 .add(SKIN_EXAMPLE, TransformationEntry.builder(
                                 SKIN_EXAMPLE,
                                 () -> new VisualTransformation(new SkinChangerRenderer(
