@@ -1,25 +1,28 @@
+# Transformations
 
-Installation information
-=======
+NeoForge mod for Minecraft 26.4.1. The source targets Java 25.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Quick links
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+- [Returning to development](docs/DEVELOPMENT.md) — project map, transformation lifecycle, renderer and registry guides, and datagen examples.
+- [NeoForge documentation](https://docs.neoforged.net/)
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## Build and data generation
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Run `./gradlew build` to build the mod. On Windows, use `gradlew.bat build`.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Run `./gradlew runData` to generate resources. Generated files are written to `src/generated/resources`.
+
+## Project layout
+
+```text
+src/main/java/net/foxyas/transformations/
+  api/       Transformation types, renderers, instances, and processing
+  client/    Client-only renderers, models, and animation
+  command/   In-game transformation commands
+  datagen/   Java-backed data providers and builders
+  mixin/     Minecraft integration points
+  registry/  Runtime registry declarations and built-in entries
+```
+
+Keep client-only Minecraft classes under `client/`. Runtime registries live under `registry/`; Java data providers and their builders live under `datagen/`.

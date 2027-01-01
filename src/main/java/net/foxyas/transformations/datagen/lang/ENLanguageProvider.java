@@ -26,6 +26,11 @@ public class ENLanguageProvider extends ModLanguageProvider {
         add(attributeDescriptionId, "Skin Changer With Attributes Example");
         add(attributeDescriptionId + ".description", "Changes the player's skin and attributes.");
 
+        String playerModelDescriptionId = Transformation.getDescriptionId(
+                Identifier.fromNamespaceAndPath(MODID, "player_model_example"));
+        add(playerModelDescriptionId, "Player Model Example");
+        add(playerModelDescriptionId + ".description", "Demonstrates a custom model renderer with attribute changes.");
+
         addCommand("transformation.unknown", "Unknown transformation");
         addCommand("transformation.set.success", "Set transformation %s for %s player(s).");
         addCommand("transformation.clear.success", "Cleared transformations for %s player(s).");
